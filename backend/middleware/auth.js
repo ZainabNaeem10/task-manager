@@ -9,6 +9,7 @@ const authMiddleware = (allowedRoles = []) => {
   return (req, res, next) => {
     // Get token from headers
     const authHeader = req.headers.authorization;
+   
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
       return res.status(401).json({ message: 'Unauthorized: No token provided' });
     }
@@ -35,5 +36,6 @@ const authMiddleware = (allowedRoles = []) => {
     }
   };
 };
+
 
 module.exports = authMiddleware;
