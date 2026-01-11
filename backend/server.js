@@ -1,19 +1,24 @@
-const express = require("express");
-const dotenv = require("dotenv");
-const connectDB = require("./config/db");
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+import connectDB from "./config/db.js";
 
-// Routes
-const authRoutes = require("./routes/authRoutes"); 
-const userRoutes = require("./routes/userRoutes"); 
-const projectRoutes = require("./routes/projectRoutes");
-const taskRoutes = require("./routes/taskRoutes");
+// Routes (ESM versions with .js at end)
+import authRoutes from "./routes/authRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
+import projectRoutes from "./routes/projectRoutes.js";
+import taskRoutes from "./routes/taskRoutes.js";
 
 dotenv.config();
 connectDB();
 
 const app = express();
 
-// Middleware to parse JSON
+app.use(cors({
+  origin: "http://localhost:5173",
+  credentials: true
+}));
+
 app.use(express.json());
 
 // Root route
@@ -21,14 +26,10 @@ app.get("/", (req, res) => {
   res.send("API is running");
 });
 
-// Public auth routes
+// Routes
 app.use("/api/auth", authRoutes);
-
-// Protected user routes
 app.use("/api/users", userRoutes);
-
 app.use("/api/projects", projectRoutes);
-
 app.use("/api/tasks", taskRoutes);
 
 const PORT = process.env.PORT || 5000;
