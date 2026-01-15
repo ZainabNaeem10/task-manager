@@ -10,7 +10,7 @@ const {
   deleteProject,
 } = require("../controllers/projectController");
 
-// All routes protected
+
 router.post("/", authMiddleware(), createProject);
 router.get("/", authMiddleware(), getProjects);
 router.get("/:id", authMiddleware(), getProjectById);

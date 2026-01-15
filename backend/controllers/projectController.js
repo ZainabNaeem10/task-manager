@@ -21,12 +21,19 @@ exports.createProject = async (req, res) => {
 // Get all projects of logged in user
 exports.getProjects = async (req, res) => {
   try {
-    const projects = await Project.find({
-      $or: [
-        { createdBy: req.user.id },
-        { teamMembers: req.user.id }
-      ],
-    });
+    let projects;
+
+    if (req.user.role === 'admin') {
+      // Admin can view all projects
+      projects = await Project.find().populate('teamMembers', 'name email');
+    } else {
+      projects = await Project.find({
+        $or: [
+          { createdBy: req.user.id },
+          { teamMembers: req.user.id }
+        ],
+      }).populate('teamMembers', 'name email');
+    }
 
     res.json(projects);
   } catch (err) {
@@ -37,7 +44,7 @@ exports.getProjects = async (req, res) => {
 // Get single project
 exports.getProjectById = async (req, res) => {
   try {
-    const project = await Project.findById(req.params.id);
+    const project = await Project.findById(req.params.id).populate('teamMembers', 'name email');
 
     if (!project) return res.status(404).json({ message: "Project not found" });
 

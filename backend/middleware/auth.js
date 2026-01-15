@@ -19,7 +19,7 @@ const authMiddleware = (allowedRoles = []) => {
     try {
       // Verify token
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
+      console.log("DECODED USER:", decoded);
       // Attach user info to request
       req.user = decoded;
 

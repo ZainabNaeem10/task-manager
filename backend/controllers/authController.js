@@ -2,10 +2,10 @@ const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
-// Helper: Generate JWT
+// Generate JWT
 const generateToken = (user) => {
   return jwt.sign(
-    { id: user._id, role: user.role }, // include role
+    { id: user._id, role: user.role }, // role-based access
     process.env.JWT_SECRET,
     { expiresIn: "1d" } // 1 day expiry
   );
