@@ -35,14 +35,20 @@ const Login = () => {
       <Header />
 
       {/* Centered Login Form */}
-      <main className="container">
+      <main className="page-center">
         <div className="w-full max-w-md bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-10 border border-pink-200">
-          <h2 className="text-4xl font-bold text-center text-pink-700 mb-10">
-            Welcome Back ♡
+          <h2 className="text-4xl font-bold text-center text-pink-700 mb-6">
+            Welcome Back
           </h2>
 
+          <div className="bg-pink-50 border border-pink-200 rounded-xl p-4 mb-6 text-sm">
+            <p className="font-semibold text-pink-700 mb-1">Demo Credentials</p>
+            <p className="text-gray-600">Email: <span className="font-mono text-pink-600">zainab@demo.com</span></p>
+            <p className="text-gray-600">Password: <span className="font-mono text-pink-600">demo123</span></p>
+          </div>
+
           {error && (
-            <p className="text-red-600 text-center mb-8 font-medium bg-red-50 py-3 rounded-xl">
+            <p className="text-red-600 text-center mb-6 font-medium bg-red-50 py-3 rounded-xl">
               {error}
             </p>
           )}

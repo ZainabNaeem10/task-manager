@@ -38,7 +38,7 @@ const TaskList = () => {
       try {
         const params = {
           page,
-          limit: 2,//.............limit per page
+          limit: 6,
           ...(statusFilter && { status: statusFilter }),
           ...(projectFilter && { project: projectFilter }),
           ...(userFilter && { assignedTo: userFilter }),
